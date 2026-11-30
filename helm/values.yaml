@@ -9,7 +9,7 @@ image:
   repository: ghcr.io/bluestep-systems/pdfreactor
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "26.08.31.00"
+  tag: "26.11.30.00"
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
@@ -109,7 +109,6 @@ configmap:
     # a ConfigMap is world-readable to anything with `get configmap` in the
     # namespace, and this one shipped "always-replace-this-secret" to production.
     # It now arrives as an env var from the Secret -- see deployment.yaml.
-
 # JVM trust settings, delivered as config rather than baked into the image, so
 # the next CA distrust is a values edit + rolling restart instead of an image
 # release and a backport per deployed tag (CU-86bcqtb6w).
