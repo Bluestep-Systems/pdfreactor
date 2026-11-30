@@ -15,7 +15,9 @@ RUN microdnf install -y util-linux curl && microdnf clean all
 # CVE-2026-114938 (Java4Shell, RCE in the intrinsic Base64 decoder) and later JDK fixes. Replace
 # it with the fixed Temurin 17 JRE: same Java major, same path, so start.sh's `java` on PATH and
 # the chart's jvmSecurity.javaHome (/opt/java/openjdk) are unchanged. rm first so no file from the
-# old JDK survives beside the new one. Drop this once the base image bundles a fixed JDK.
+# old JDK survives beside the new one. Drop this once the base image bundles a fixed JDK, and only
+# if that JDK's lib/security/blocked.certs still has the eMudhra intermediates (CVE-2026-91403): the
+# chart's jvmSecurity.blockedCerts is empty because this JRE already blocks them.
 RUN rm -rf /opt/java/openjdk
 COPY --from=temurin-jre /opt/java/openjdk /opt/java/openjdk
 
