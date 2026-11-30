@@ -9,3 +9,11 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "monthly"
+    ignore:
+      # The JRE swapped into the image must stay Java 17, the major PDFreactor 11 bundles.
+      - dependency-name: "eclipse-temurin"
+        update-types: ["version-update:semver-major"]
+      # PDFreactor 12 needs a new license (see #3). Explicit here rather than only in
+      # Dependabot's memory of the "@dependabot ignore this major version" comment.
+      - dependency-name: "realobjects/pdfreactor"
+        update-types: ["version-update:semver-major"]

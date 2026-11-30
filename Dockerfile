@@ -1,3 +1,7 @@
+# The fixed Temurin 17 JRE, swapped in below. A stage of its own so Dependabot, which reads only
+# FROM lines, tracks it; .github/dependabot.yml holds it to Java 17.
+FROM eclipse-temurin:17.0.21.1_2-jre AS temurin-jre
+
 FROM realobjects/pdfreactor:11.6.12
 LABEL org.opencontainers.image.source=https://github.com/Bluestep-Systems/pdfreactor
 LABEL org.opencontainers.image.description="PDF Reactor throttled"
@@ -13,7 +17,7 @@ RUN microdnf install -y util-linux curl && microdnf clean all
 # the chart's jvmSecurity.javaHome (/opt/java/openjdk) are unchanged. rm first so no file from the
 # old JDK survives beside the new one. Drop this once the base image bundles a fixed JDK.
 RUN rm -rf /opt/java/openjdk
-COPY --from=eclipse-temurin:17.0.21.1_2-jre /opt/java/openjdk /opt/java/openjdk
+COPY --from=temurin-jre /opt/java/openjdk /opt/java/openjdk
 
 USER pdfreactor
 ENV CORES="0-3"
